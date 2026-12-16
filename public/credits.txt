@@ -1,0 +1,30 @@
+«АйшабибіК» — суреттер авторлары / авторы временных изображений
+================================================================
+
+Бұл суреттер уақытша. / Эти изображения временные: на них не воспитанники и не помещения детского сада.
+
+Фото (изменены: обрезка, сжатие)
+- main-page        — matsber, CC BY 2.0, https://www.flickr.com/photos/14555294@N07/4339658005
+- gallery/rooms/4  — lakbdesign/fergusandme, CC BY 2.0, https://www.flickr.com/photos/41670376@N05/4491202722
+- gallery/rooms/1  — MIKI Yoshihito, CC BY 2.0, https://www.flickr.com/photos/7940758@N07/14499049133
+- about-main       — U.S. Department of Agriculture, CC0, https://www.rawpixel.com/image/8708691
+- gallery/lessons/5 — U.S. Department of Agriculture, CC0, https://www.rawpixel.com/image/8708590
+- about-small      — CC0, https://www.rawpixel.com/image/9647478
+- speech           — CC0, https://www.rawpixel.com/image/5939562
+- dance            — Aaron Hines, CC0, https://www.rawpixel.com/image/9677109
+- gallery/rooms/2  — Freestocks.org, CC0, https://stocksnap.io/photo/people-kid-PBHFF6RJPH
+- gallery/rooms/3  — CC0, https://www.rawpixel.com/image/5919257
+- gallery/lessons/1 — CC0, https://www.rawpixel.com/image/9648704
+- gallery/lessons/2 — CC0, https://www.rawpixel.com/image/5904596
+- gallery/lessons/3 — CC0, https://www.rawpixel.com/image/5967187
+- gallery/lessons/4 — CC0, https://www.rawpixel.com/image/9647481
+- gallery/events/1 — Fernando Arcos, CC0, https://stocksnap.io/photo/balloons-party-DNWA3H3LCU
+- gallery/events/2 — Sofiya Levchenko, CC0, https://stocksnap.io/photo/wall-inside-D7XN8BXAH7
+- gallery/events/3 — CC0, https://www.rawpixel.com/image/6071230
+CC BY 2.0: https://creativecommons.org/licenses/by/2.0/
+
+Иллюстрации (public/images/art)
+- Microsoft Fluent Emoji 3D, MIT License, Copyright (c) Microsoft Corporation
+  https://github.com/microsoft/fluentui-emoji
+
+Қаріптер / Шрифты: Shantell Sans, Golos Text — SIL Open Font License 1.1

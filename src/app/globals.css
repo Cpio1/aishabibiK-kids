@@ -1,0 +1,196 @@
+@import "tailwindcss";
+
+/* Тёмной темы нет: вариант dark: привязан к классу, которого на сайте не существует. */
+@custom-variant dark (&:where(.never-dark, .never-dark *));
+/* Ноутбук/монитор: отдельная композиция. В версии для слабовидящих действует простая колонка. */
+@custom-variant desk {
+  @media (min-width: 1024px) {
+    html:not([data-a11y]) & {
+      @slot;
+    }
+  }
+}
+
+@theme {
+  --color-orange: #ff861f;
+  --color-apricot: #ffb347;
+  --color-milk: #fff5e6;
+  --color-cream: #fffbf4;
+  --color-sun: #ffd65c;
+  --color-butter: #ffeab0;
+  --color-peach: #ffd9a8;
+  --color-cocoa: #753e20;
+  --color-ink: #552a13;
+  --color-rust: #c9540a;
+  --color-leaf: #41752f;
+  --color-sprout: #cfe0a4;
+
+  --font-display: var(--font-shantell), "Comic Sans MS", cursive;
+  --font-body: var(--font-golos), system-ui, sans-serif;
+
+  --shadow-soft: 0 0.6rem 1.6rem -0.6rem rgb(117 62 32 / 0.28);
+}
+
+:root {
+  color-scheme: only light;
+  --header-h: 4.25rem;
+  --fs: 16px;
+}
+
+/*
+ * На компьютере rem следует и за шириной, и за высотой окна: заголовки, карточки, фото и отступы
+ * уменьшаются вместе, поэтому раздел целиком помещается на экране без transform: scale().
+ */
+@media (min-width: 1024px) {
+  :root {
+    --fs: clamp(13px, min(1.11vw, 1.98vh), 26px);
+  }
+}
+:root[data-a11y="1"] { --fs: 19px; }
+:root[data-a11y="2"] { --fs: 22px; }
+:root[data-a11y="3"] { --fs: 26px; }
+
+@layer base {
+  html {
+    font-size: var(--fs);
+    background: var(--color-milk);
+    scroll-padding-top: 0;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scrollbar-color: var(--color-apricot) var(--color-milk);
+  }
+  body {
+    background: var(--color-milk);
+    color: var(--color-cocoa);
+    font-family: var(--font-body);
+    line-height: 1.5;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html[data-boot] body { visibility: hidden; }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    line-height: 1.08;
+    color: var(--color-ink);
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  button, summary, [role="tab"] { cursor: pointer; }
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+    border-radius: 0.4rem;
+  }
+  section:focus { outline: none; }
+  ::selection { background: var(--color-sun); color: var(--color-ink); }
+}
+
+/* Мягкая привязка к разделам: только там, где раздел действительно равен экрану. */
+@media (min-width: 1024px) and (min-height: 660px) and (prefers-reduced-motion: no-preference) {
+  html:not([data-a11y]) { scroll-snap-type: y proximity; }
+  html:not([data-a11y]) .screen { scroll-snap-align: start; }
+}
+
+@layer components {
+  .screen {
+    position: relative;
+    scroll-margin-top: var(--header-h);
+    padding: 3rem 0 5rem;
+  }
+  .wrap {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1.15rem;
+  }
+  @media (min-width: 640px) {
+    .wrap { padding-inline: 2rem; }
+  }
+  @media (min-width: 1024px) {
+    html:not([data-a11y]) .screen {
+      min-height: calc(100svh - var(--header-h));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 1.5rem 0 3.5rem;
+    }
+  }
+
+  /* Кнопки с «ручным» неровным контуром */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: 2.9rem;
+    padding: 0.55rem 1.45rem;
+    font-weight: 700;
+    line-height: 1.15;
+    text-align: center;
+    color: var(--color-ink);
+    border-radius: 2.2rem 1.5rem 2.4rem 1.35rem / 1.6rem 2.3rem 1.5rem 2.2rem;
+    transition: border-radius 0.25s, transform 0.2s, background-color 0.2s;
+  }
+  .btn:hover { border-radius: 1.4rem 2.3rem 1.5rem 2.4rem / 2.2rem 1.5rem 2.3rem 1.6rem; transform: translateY(-2px); }
+  .btn:active { transform: translateY(0); }
+  .btn-orange { background: var(--color-orange); box-shadow: 0 0.3rem 0 #d9650a; }
+  .btn-orange:hover { background: #ff9436; }
+  .btn-milk { background: #fff; box-shadow: 0 0.3rem 0 var(--color-peach); }
+  .btn-leaf {
+    background: var(--color-leaf);
+    color: #fff;
+    border-radius: 2.4rem 0.7rem 2.4rem 0.7rem;
+    box-shadow: 0 0.3rem 0 #2c5320;
+  }
+  .btn-leaf:hover { border-radius: 0.7rem 2.4rem 0.7rem 2.4rem; }
+
+  .blobby { border-radius: 58% 42% 55% 45% / 48% 56% 44% 52%; }
+  .pebble { border-radius: 2.6rem 1.7rem 2.9rem 1.5rem / 1.9rem 2.7rem 1.7rem 2.5rem; }
+
+  .drift { animation: drift 7s ease-in-out infinite alternate; }
+  .drift-slow { animation: drift 11s ease-in-out -4s infinite alternate-reverse; }
+  .sway { animation: sway 6s ease-in-out infinite alternate; transform-origin: 50% 0; }
+  .spin-slow { animation: spin 140s linear infinite; transform-origin: center; }
+  .scroll-x { overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .scroll-x::-webkit-scrollbar { display: none; }
+}
+
+@keyframes drift { to { transform: translate(0.5rem, -0.7rem) rotate(4deg); } }
+@keyframes sway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+
+dialog::backdrop { background: rgb(85 42 19 / 0.55); }
+html:has(dialog[open]) { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; transition-duration: 0.01ms !important; }
+}
+
+/* ——— Версия для слабовидящих ——— */
+:root[data-a11y] {
+  --color-orange: #ffd400;
+  --color-apricot: #fff;
+  --color-milk: #fff;
+  --color-cream: #fff;
+  --color-sun: #fff;
+  --color-butter: #fff;
+  --color-peach: #fff;
+  --color-sprout: #fff;
+  --color-cocoa: #000;
+  --color-ink: #000;
+  --color-rust: #000;
+  --color-leaf: #0a4a12;
+  --font-display: var(--font-body);
+}
+:root[data-a11y] .decor { display: none !important; }
+:root[data-a11y] .screen { padding: 2rem 0; border-top: 3px solid #000; background: #fff; }
+:root[data-a11y] #home { border-top: 0; }
+:root[data-a11y] body { line-height: 1.65; letter-spacing: 0.01em; }
+:root[data-a11y] .btn { box-shadow: none; outline: 3px solid #000; }
+:root[data-a11y] a:not(.btn) { text-decoration: underline; }
+:root[data-a11y] .reveal { opacity: 1 !important; transform: none !important; }
+:root[data-a11y] main button:not(.btn, [aria-expanded], li > button) { outline: 2px solid #000; outline-offset: -1px; }
+:root[data-a11y] .plain { border: 3px solid #000; border-radius: 1rem; padding: 1rem; background: #fff; }
+:root[data-a11y] *, :root[data-a11y] ::before, :root[data-a11y] ::after { animation: none !important; transition-duration: 0.01ms !important; }
+:root[data-a11y] :focus-visible { outline: 4px solid #0040ff; }

@@ -1,0 +1,132 @@
+{
+  "hero": {
+    "placeholder": true,
+    "src": "/images/optimized/placeholders-main-page-1600.webp",
+    "w": 1024,
+    "h": 683,
+    "thumb": "/images/optimized/placeholders-main-page-720.webp"
+  },
+  "aboutMain": {
+    "placeholder": true,
+    "src": "/images/optimized/placeholders-about-main-1600.webp",
+    "w": 1024,
+    "h": 683,
+    "thumb": "/images/optimized/placeholders-about-main-720.webp"
+  },
+  "aboutSmall": {
+    "placeholder": true,
+    "src": "/images/optimized/placeholders-about-small-1600.webp",
+    "w": 1024,
+    "h": 683,
+    "thumb": "/images/optimized/placeholders-about-small-720.webp"
+  },
+  "aboutVideo": null,
+  "speech": {
+    "placeholder": true,
+    "src": "/images/optimized/placeholders-speech-1600.webp",
+    "w": 1024,
+    "h": 683,
+    "thumb": "/images/optimized/placeholders-speech-720.webp"
+  },
+  "dance": {
+    "placeholder": true,
+    "src": "/images/optimized/placeholders-dance-1600.webp",
+    "w": 1024,
+    "h": 684,
+    "thumb": "/images/optimized/placeholders-dance-720.webp"
+  },
+  "gallery": {
+    "rooms": [
+      {
+        "placeholder": true,
+        "src": "/images/optimized/placeholders-gallery-rooms-1-1600.webp",
+        "w": 1024,
+        "h": 576,
+        "thumb": "/images/optimized/placeholders-gallery-rooms-1-720.webp"
+      },
+      {
+        "placeholder": true,
+        "src": "/images/optimized/placeholders-gallery-rooms-2-1600.webp",
+        "w": 960,
+        "h": 640,
+        "thumb": "/images/optimized/placeholders-gallery-rooms-2-720.webp"
+      },
+      {
+        "placeholder": true,
+        "src": "/images/optimized/placeholders-gallery-rooms-3-1600.webp",
+        "w": 1024,
+        "h": 683,
+        "thumb": "/images/optimized/placeholders-gallery-rooms-3-720.webp"
+      },
+      {
+        "placeholder": true,
+        "src": "/images/optimized/placeholders-gallery-rooms-4-1600.webp",
+        "w": 1024,
+        "h": 930,
+        "thumb": "/images/optimized/placeholders-gallery-rooms-4-720.webp"
+      }
+    ],
+    "lessons": [
+      {
+        "placeholder": true,
+        "src": "/images/optimized/placeholders-gallery-lessons-1-1600.webp",
+        "w": 1024,
+        "h": 683,
+        "thumb": "/images/optimized/placeholders-gallery-lessons-1-720.webp"
+      },
+      {
+        "placeholder": true,
+        "src": "/images/optimized/placeholders-gallery-lessons-2-1600.webp",
+        "w": 1024,
+        "h": 685,
+        "thumb": "/images/optimized/placeholders-gallery-lessons-2-720.webp"
+      },
+      {
+        "placeholder": true,
+        "src": "/images/optimized/placeholders-gallery-lessons-3-1600.webp",
+        "w": 1024,
+        "h": 683,
+        "thumb": "/images/optimized/placeholders-gallery-lessons-3-720.webp"
+      },
+      {
+        "placeholder": true,
+        "src": "/images/optimized/placeholders-gallery-lessons-4-1600.webp",
+        "w": 1024,
+        "h": 683,
+        "thumb": "/images/optimized/placeholders-gallery-lessons-4-720.webp"
+      },
+      {
+        "placeholder": true,
+        "src": "/images/optimized/placeholders-gallery-lessons-5-1600.webp",
+        "w": 1024,
+        "h": 683,
+        "thumb": "/images/optimized/placeholders-gallery-lessons-5-720.webp"
+      }
+    ],
+    "events": [
+      {
+        "placeholder": true,
+        "src": "/images/optimized/placeholders-gallery-events-1-1600.webp",
+        "w": 960,
+        "h": 638,
+        "thumb": "/images/optimized/placeholders-gallery-events-1-720.webp"
+      },
+      {
+        "placeholder": true,
+        "src": "/images/optimized/placeholders-gallery-events-2-1600.webp",
+        "w": 960,
+        "h": 1118,
+        "thumb": "/images/optimized/placeholders-gallery-events-2-720.webp"
+      },
+      {
+        "placeholder": true,
+        "src": "/images/optimized/placeholders-gallery-events-3-1600.webp",
+        "w": 1024,
+        "h": 575,
+        "thumb": "/images/optimized/placeholders-gallery-events-3-720.webp"
+      }
+    ]
+  },
+  "videos": [],
+  "documents": []
+}
