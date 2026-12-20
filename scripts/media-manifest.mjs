@@ -37,20 +37,32 @@ async function photo(dir, file, placeholder) {
   return out;
 }
 
-async function slot(dir, name) {
-  warnHeic(dir);
-  for (const [d, ph] of [[dir, false], ["images/placeholders", true]]) {
+/** Ищет фото по имени (без учёта расширения) в списке мест [папка, имя]; последней идёт временная картинка. */
+async function slot(places, placeholderName) {
+  for (const [d, name] of places) {
+    warnHeic(d);
     const file = list(d, IMG).find((f) => parse(f).name.toLowerCase() === name);
-    if (file) return photo(d, file, ph);
+    if (file) return photo(d, file, false);
   }
-  throw new Error(`Нет изображения «${name}» ни в public/${dir}, ни в public/images/placeholders`);
+  const file = list("images/placeholders", IMG).find((f) => parse(f).name.toLowerCase() === placeholderName);
+  if (file) return photo("images/placeholders", file, true);
+  throw new Error(`Нет изображения «${placeholderName}» ни в ${places.map(([d]) => `public/${d}`).join(", ")}, ни в public/images/placeholders`);
 }
 
+// Свои фото галереи: public/images/gallery/image1.* … image10.* — в порядке номеров
+const GALLERY = "images/gallery";
+const ownGallery = list(GALLERY, IMG).filter((f) => {
+  const m = /^image(\d+)$/i.exec(parse(f).name);
+  return m && Number(m[1]) >= 1 && Number(m[1]) <= 10;
+});
+warnHeic(GALLERY);
+
 async function album(cat) {
-  const own = `images/gallery/${cat}`;
+  const own = `${GALLERY}/${cat}`;
   warnHeic(own);
   const files = list(own, IMG);
-  const dir = files.length ? own : `images/placeholders/gallery/${cat}`;
+  // Когда есть свои фото, временные картинки в галерее не показываются
+  const dir = files.length || ownGallery.length ? own : `images/placeholders/gallery/${cat}`;
   const photos = [];
   for (const f of list(dir, IMG)) photos.push(await photo(dir, f, !files.length));
   return photos;
@@ -60,18 +72,23 @@ rmSync(join(PUB, OUT), { recursive: true, force: true });
 mkdirSync(join(PUB, OUT), { recursive: true });
 mkdirSync(join(process.cwd(), "src/generated"), { recursive: true });
 
+const photos = [];
+for (const f of ownGallery) photos.push(await photo(GALLERY, f, false));
+
 const url = (dir, f) => `/${dir}/${encodeURIComponent(f)}`;
 const videos = list("videos", VID);
 const isMain = (f) => parse(f).name.toLowerCase() === "main-page2";
 const media = {
-  hero: await slot("images/hero", "main-page"),
-  aboutMain: await slot("images/about", "about-main"),
-  aboutSmall: await slot("images/about", "about-small"),
+  // Главный экран: public/images/hero/main-page.* или public/images/gallery/main-page.*
+  hero: await slot([["images/hero", "main-page"], [GALLERY, "main-page"]], "main-page"),
+  // «Біз туралы»: about-main.* или main-page2.*
+  aboutMain: await slot([["images/about", "about-main"], ["images/about", "main-page2"], [GALLERY, "main-page2"]], "about-main"),
+  aboutSmall: await slot([["images/about", "about-small"]], "about-small"),
   // public/videos/main-page2.mp4 — видео в разделе «Біз туралы» с кнопкой звука
   aboutVideo: videos.filter(isMain).map((f) => url("videos", f))[0] ?? null,
-  speech: await slot("images/clubs", "speech"),
-  dance: await slot("images/clubs", "dance"),
-  gallery: { rooms: await album("rooms"), lessons: await album("lessons"), events: await album("events") },
+  speech: await slot([["images/clubs", "speech"]], "speech"),
+  dance: await slot([["images/clubs", "dance"]], "dance"),
+  gallery: { photos, rooms: await album("rooms"), lessons: await album("lessons"), events: await album("events") },
   videos: videos.filter((f) => !isMain(f)).map((f) => url("videos", f)),
   documents: list("documents", DOC).map((f) => ({
     src: url("documents", f),

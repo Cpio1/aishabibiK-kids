@@ -9,7 +9,8 @@ type Media = {
   aboutVideo: string | null;
   speech: Photo;
   dance: Photo;
-  gallery: Record<"rooms" | "lessons" | "events", Photo[]>;
+  /** photos — свои фото image1…image10 по порядку; rooms/lessons/events — альбомы по папкам. */
+  gallery: Record<"photos" | "rooms" | "lessons" | "events", Photo[]>;
   videos: string[];
   documents: DocFile[];
 };

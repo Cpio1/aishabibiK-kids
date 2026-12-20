@@ -65,7 +65,7 @@ export default function Hero() {
             shape="blobA"
             photo={media.hero}
             alt={t.alt}
-            position="44% 40%"
+            position="45% 50%"
             back="#FF861F"
             backClass="translate-x-[2.5%] translate-y-[3.5%] rotate-3"
             className="absolute inset-[4%]"

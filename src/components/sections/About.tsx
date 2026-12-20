@@ -56,13 +56,15 @@ export default function About() {
               shape="cloud"
               photo={media.aboutMain}
               alt={t.altMain}
-              position="42% 40%"
+              position="50% 62%"
               back="#FFD65C"
               backClass="-translate-x-2 translate-y-3"
               className="absolute left-[2%] top-[4%] h-[84%] w-[86%]"
             >
               {media.aboutVideo ? <AboutVideo src={media.aboutVideo} label={{ on: t.soundOn, off: t.soundOff }} /> : undefined}
             </ShapedPhoto>
+            {/* Временная маленькая картинка не ставится рядом с настоящим фото */}
+            {(!media.aboutSmall.placeholder || media.aboutMain.placeholder) && (
             <ShapedPhoto
               thumb
               shape="drop"
@@ -73,6 +75,7 @@ export default function About() {
               backClass="translate-x-1 translate-y-1.5"
               className="absolute bottom-0 right-[1%] h-[40%] w-[27%]"
             />
+            )}
             <Blossom className="right-[3%] top-[12%] w-10 desk:w-14" />
           </Reveal>
 

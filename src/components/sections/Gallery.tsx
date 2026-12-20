@@ -39,14 +39,14 @@ export default function Gallery() {
   const [last, setLast] = useState(0);
 
   const items = useMemo<GalleryItem[]>(() => {
-    const photos = (cat: (typeof CATS)[number]) =>
+    const photos = (cat: (typeof CATS)[number] | "photos") =>
       media.gallery[cat].map((p, i): GalleryItem => ({ key: `${cat}-${i}`, type: "photo", src: p.src, thumb: p.thumb, w: p.w, h: p.h, alt: `${t.alts[cat]} ${i + 1}` }));
     const videos = media.videos.map((src, i): GalleryItem => ({ key: `video-${i}`, type: "video", src, thumb: src, w: 16, h: 9, alt: `${t.video} ${i + 1}` }));
     if (filter === "videos") return videos;
     if (filter !== "all") return photos(filter);
-    // «Барлығы»: категории вперемешку, чтобы на первом экране были все
+    // «Барлығы»: свои фото по порядку, затем категории вперемешку, чтобы на первом экране были все
     const lists = [...CATS.map(photos), videos];
-    const mixed: GalleryItem[] = [];
+    const mixed: GalleryItem[] = photos("photos");
     for (let i = 0; i < Math.max(...lists.map((l) => l.length)); i++) for (const l of lists) if (l[i]) mixed.push(l[i]);
     return mixed;
   }, [filter, t]);
@@ -56,6 +56,8 @@ export default function Gallery() {
     setIndex(i);
   }, []);
 
+  // Кнопки пустых альбомов не показываем, когда фото лежат общим списком
+  const filters = FILTERS.filter((f) => f === "all" || f === "videos" || media.gallery[f].length || !media.gallery.photos.length);
   const temporary = CATS.some((c) => media.gallery[c].some((p) => p.placeholder));
   const shown = items.slice(0, 8);
   const oneRow = shown.length <= 4;
@@ -69,7 +71,7 @@ export default function Gallery() {
             <Art name="palette" className="absolute -right-14 -top-1 w-11 rotate-12 desk:-right-18 desk:w-14" />
           </Heading>
           <div role="group" aria-label={ui[lang].nav.gallery} className="mt-4 flex flex-wrap gap-2 desk:mt-0">
-            {FILTERS.map((f, i) => (
+            {filters.map((f, i) => (
               <button
                 key={f}
                 type="button"

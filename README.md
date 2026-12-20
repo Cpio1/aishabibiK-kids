@@ -32,10 +32,11 @@ BASE_PATH=/repo npm run build && BASE_PATH=/repo npm run preview   # как в �
 
 | Что | Куда | Имя |
 |---|---|---|
-| Главное фото | `public/images/hero/` | `main-page.jpg` / `.png` / `.webp` |
-| Фото «Біз туралы» | `public/images/about/` | `about-main.*`, `about-small.*` |
+| Главное фото | `public/images/hero/` или `public/images/gallery/` | `main-page.*` (любое расширение: jpg, jpeg, png, webp) |
+| Фото «Біз туралы» | `public/images/about/` или `public/images/gallery/` | `about-main.*` или `main-page2.*`; `about-small.*` (необязательно) |
 | Фото кружков | `public/images/clubs/` | `speech.*`, `dance.*` |
-| Галерея | `public/images/gallery/rooms`, `lessons`, `events` | любые, порядок по имени |
+| Галерея | `public/images/gallery/` | `image1.*` … `image10.*`, порядок по номеру |
+| Галерея по категориям | `public/images/gallery/rooms`, `lessons`, `events` | любые, порядок по имени |
 | Видео галереи | `public/videos/` | любые `.mp4` / `.webm` |
 | Видео в «Біз туралы» с кнопкой звука | `public/videos/` | `main-page2.mp4` |
 | Документы | `public/documents/` | `.pdf`, `.doc`, `.docx`; имя файла станет названием |
